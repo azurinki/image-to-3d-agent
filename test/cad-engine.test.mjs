@@ -268,7 +268,7 @@ describe('image-to-3d-agent end-to-end engine suite', () => {
       assert.ok(zipStr.includes(entry), `Missing ${entry} inside dist/image-to-3d.zip`);
     }
     assert.ok(existsSync(join(REPO_ROOT, 'src', 'cad-engine.ts')), 'Readable TypeScript source src/cad-engine.ts must be tracked');
-    assert.ok(existsSync(join(REPO_ROOT, 'docs', 'showcase', 'samurai-kabuto-pipeline.jpg')), 'Showcase hero pipeline banner must exist');
+    assert.ok(existsSync(join(REPO_ROOT, 'docs', 'showcase', 'oni-clay3d-pipeline.jpg')), 'Showcase hero pipeline banner must exist');
   });
 
   it('shipped Track A example (pillow-sachet-80x120) builds exact 80x120mm 3-part watertight 3MF', () => {

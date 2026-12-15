@@ -30,7 +30,7 @@ node scripts/cad-engine.mjs sculpt examples/oni-depth-mask/depth.png \
 # One-time isolated GPU venv + open-weight Hunyuan3D-2mini download (~3.8 GB fp16, zero signup)
 node scripts/cad-engine.mjs setup-gpu
 
-# Reconstruct true 360° Samurai Kabuto Skull Mask (150mm tall, flat Z=0 display base)
-node scripts/cad-engine.mjs generate examples/samurai-kabuto-clay/clay_3d.jpg \
-  --slug demo-samurai-kabuto --height 150 --flat-base --rot 78.5,0,0
+# Reconstruct true 360° Wearable Oni Hannya Mask (230mm tall, 4.2mm hollow shell + strap loops)
+node scripts/cad-engine.mjs generate examples/oni-clay3d/clay_3d.jpg \
+  --slug demo-oni-clay3d --height 230 --wearable --wall 4.2 --entry back --straps
 ```

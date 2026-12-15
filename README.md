@@ -8,7 +8,7 @@
 
 Turn any reference image into **watertight, slicer-ready 3D models and editable parametric code** — **100% locally offline inside Claude Code, Antigravity (`agy`), Cursor, or Codex**, with **zero signups, zero cloud 3D API keys, zero `npm install`, and zero external 3D apps**.
 
-![2D Vector to 3/4 Matte-Clay to Watertight 150mm 3D CAD Pipeline](docs/showcase/samurai-kabuto-pipeline.jpg)
+![2D Vector to 3/4 Matte-Clay to Watertight 230mm 3D CAD Pipeline](docs/showcase/oni-clay3d-pipeline.jpg)
 
 - **Zero signup & `$0` forever:** No Hugging Face token, no cloud API billing, no rate limits, no browser hopping.
 - **Zero-install core (`Node.js 18+` only):** `0` `npm install`, `0` Blender, `0` OpenSCAD. Ships with bundled **Manifold-3D WASM** (`scripts/manifold.wasm`) + full readable TypeScript source ([`src/cad-engine.ts`](src/cad-engine.ts)).
@@ -22,20 +22,20 @@ Turn any reference image into **watertight, slicer-ready 3D models and editable 
 
 Every build below was produced locally with `watertightAll: true` and verified via the automatic 4-view CAD sheet (`ISO 3/4 · FRONT · RIGHT · BACK`):
 
-| Samurai Kabuto Skull Display Mask (`150 mm` · Track C) | Khmer Hanuman Khol 360° Wearable Helmet (`240 mm` · Track C) |
+| Khmer Hanuman Khol 360° Wearable Helmet (`240 mm` · Track C) | Oni Hannya Wearable Mask (`230 mm` · Track C) |
 | :---: | :---: |
-| ![Samurai Kabuto Skull 150mm 4-View CAD](docs/showcase/samurai-kabuto-preview.png) | ![Hanuman Khol 240mm 360 Wearable Helmet](docs/showcase/hanuman-khol-helmet-preview.png) |
-| **2D Vector → 3/4 Clay → Local GPU (`Octree 384`) → Tripod `Z=0` Finish**<br>`156.4 × 131.9 × 150.0 mm` · `139,576` tris · Solid recessed eye cavities & 360° `shikoro` back | **Photo → Local GPU 360° → `4.5 mm` Hollow Wearable Shell + Bottom Neck Entry**<br>`182.7 × 244.0 × 240.0 mm` · Real open-mouth overhang, protruding snout & crown |
+| ![Hanuman Khol 240mm 360 Wearable Helmet](docs/showcase/hanuman-khol-helmet-preview.png) | ![Oni Clay3D Wearable Mask](docs/showcase/oni-clay3d-preview.png) |
+| **Photo → Local GPU 360° → `4.5 mm` Hollow Wearable Shell + Bottom Neck Entry**<br>`182.7 × 244.0 × 240.0 mm` · Real open-mouth overhang, protruding snout & crown | **2D Vector → 3/4 Clay → Local GPU → `4.2 mm` Hollow Back Shell + Strap Loops**<br>`161.6 × 102.7 × 230.0 mm` · `140,448` tris · True overhanging horns & tusks |
 
-| Oni Hannya Wearable Mask (`230 mm` · Track C) | Oni Thin-Shell Curved Front Mask (`225 mm` · Track B · `0` GPU) |
+| Oni Thin-Shell Curved Front Mask (`225 mm` · Track B · `0` GPU) | Flexible Pillow Packaging Sachet (`80 × 120 mm` · Track A · `0` GPU) |
 | :---: | :---: |
-| ![Oni Clay3D Wearable Mask](docs/showcase/oni-clay3d-preview.png) | ![Oni Pure-Node Thin-Shell Mask](docs/showcase/oni-thin-shell-mask-preview.png) |
-| **2D Vector → 3/4 Clay → Local GPU → `4.2 mm` Hollow Back Shell + Strap Loops**<br>`161.6 × 102.7 × 230.0 mm` · `140,448` tris · True overhanging horns & tusks | **Pure-Node Heightmap Sculpt (`sculpt --mode mask`, `<1.5s` on CPU)**<br>`innerFollow: 0.82` uniform thin wall · Cut-through eye holes + tucked strap loops |
+| ![Oni Pure-Node Thin-Shell Mask](docs/showcase/oni-thin-shell-mask-preview.png) | ![Pillow Sachet 80x120mm 3-Part AMS CAD](docs/showcase/pillow-sachet-80x120-preview.png) |
+| **Pure-Node Heightmap Sculpt (`sculpt --mode mask`, `<1.5s` on CPU)**<br>`innerFollow: 0.82` uniform thin wall · Cut-through eye holes + tucked strap loops | **Exact-mm Coded CAD ([`examples/pillow-sachet-80x120/model.mjs`](examples/pillow-sachet-80x120/model.mjs), `<0.6s`)**<br>`80.0 × 19.4 × 120.0 mm` · `3` non-overlapping AMS color parts · Serrated crimp teeth & rear fin |
 
-| Flexible Pillow Packaging Sachet (`80 × 120 mm` · Track A · `0` GPU) | Multi-Color Schnauzer 3D Bust (`79 mm` · Track A · `0` GPU) |
+| Multi-Color Schnauzer 3D Bust (`79 mm` · Track A · `0` GPU) | Multi-Harness Portable Skill (`373 KB` · `0` Install) |
 | :---: | :---: |
-| ![Pillow Sachet 80x120mm 3-Part AMS CAD](docs/showcase/pillow-sachet-80x120-preview.png) | ![Schnauzer 4-Part Multi-Color Bust](docs/showcase/schnauzer-bust-preview.png) |
-| **Exact-mm Coded CAD ([`examples/pillow-sachet-80x120/model.mjs`](examples/pillow-sachet-80x120/model.mjs), `<0.6s`)**<br>`80.0 × 19.4 × 120.0 mm` · `3` non-overlapping AMS color parts · Serrated crimp teeth & rear fin | **Multi-Part Coded CAD ([`examples/schnauzer-bust/model.mjs`](examples/schnauzer-bust/model.mjs), `<0.5s`)**<br>`78.7 × 71.3 × 71.4 mm` · `4` non-overlapping AMS color parts (`hull`, `loft`, `mirrorPair`, `subtract`) |
+| ![Schnauzer 4-Part Multi-Color Bust](docs/showcase/schnauzer-bust-preview.png) | **Runs natively in Claude Code, Antigravity (`agy`), Cursor & Codex**<br>Includes `SKILL.md`, `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `.cursor/rules`, `.claude-plugin`, and `12/12` automated E2E tests (`npm test`). |
+| **Multi-Part Coded CAD ([`examples/schnauzer-bust/model.mjs`](examples/schnauzer-bust/model.mjs), `<0.5s`)**<br>`78.7 × 71.3 × 71.4 mm` · `4` non-overlapping AMS color parts (`hull`, `loft`, `mirrorPair`, `subtract`) | `unzip -o dist/image-to-3d.zip -d ~/.agents/skills/` |
 
 ---
 
@@ -61,7 +61,7 @@ flowchart LR
 | :--- | :--- | :--- | :--- |
 | **Track A — Coded Parametric CAD** | `init` + `build model.mjs` (Manifold-3D WASM) | Packaging die-cuts (`80×120mm` sachets), boxes, stands, mounts, enclosures, revolved vessels/lamps, brackets, multi-color geometric busts | Node.js 18+ only (`0` GPU) |
 | **Track B — 2.5D Relief & Thin-Shell Mask** | `sculpt --mode relief\|mask` (Pure Node.js) | Coins, crests, emblems, wall plaques, backlit photo lithophanes (`--invert`), sleek thin-shell curved front face masks (`innerFollow: 0.82`) | Node.js 18+ only (`0` GPU) |
-| **Track C — True 360° Volumetric 3D + Mesh CAD** | `generate` (Local GPU `Hunyuan3D-2mini`) → `finish` (Manifold-3D) | Full-head wearable helmets, ornate samurai/oni/khol masks with deep cavities & overhangs, characters, busts, creatures — or wrapping any existing `.glb`/`.stl`/`.obj` | `finish`: Node.js 18+ only · `generate`: one-time `setup-gpu` (`~3.8 GB` fp16 weights in `~/.cache/`) |
+| **Track C — True 360° Volumetric 3D + Mesh CAD** | `generate` (Local GPU `Hunyuan3D-2mini`) → `finish` (Manifold-3D) | Full-head wearable helmets, ornate Oni/Khol masks with deep cavities & overhangs, characters, busts, creatures — or wrapping any existing `.glb`/`.stl`/`.obj` | `finish`: Node.js 18+ only · `generate`: one-time `setup-gpu` (`~3.8 GB` fp16 weights in `~/.cache/`) |
 
 ### What Ships Inside the Box
 
@@ -125,8 +125,8 @@ node scripts/cad-engine.mjs sculpt examples/oni-depth-mask/depth.png \
 
 # Track C (Optional Local GPU — Apple Silicon MPS / NVIDIA CUDA):
 node scripts/cad-engine.mjs setup-gpu
-node scripts/cad-engine.mjs generate examples/samurai-kabuto-clay/clay_3d.jpg \
-  --slug demo-samurai-kabuto --height 150 --flat-base --rot 78.5,0,0
+node scripts/cad-engine.mjs generate examples/oni-clay3d/clay_3d.jpg \
+  --slug demo-oni-clay3d --height 230 --wearable --wall 4.2 --entry back --straps
 ```
 
 ### 3. Install Globally as a Portable Agent Skill
@@ -198,7 +198,7 @@ node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=180
 │   ├── pillow-sachet-80x120/model.mjs           # 3-part multi-color 80x120mm flexible pouch CAD
 │   ├── schnauzer-bust/model.mjs                 # 4-part multi-color parametric character bust
 │   ├── oni-depth-mask/depth.png                 # Pure-PNG depth map for Track B mask & relief
-│   └── samurai-kabuto-clay/clay_3d.jpg          # 3/4 matte-clay render for Track C local GPU 3D
+│   └── oni-clay3d/clay_3d.jpg                   # 3/4 matte-clay render for Track C local GPU 3D
 ├── references/
 │   ├── image-recognition-and-realization.md     # 4-pass visual reading, questioning & tripod QA protocol
 │   ├── cad-api.md                               # Manifold-3D parametric JS DSL reference
