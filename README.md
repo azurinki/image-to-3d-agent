@@ -1,6 +1,6 @@
 # Image to 3D Agent
 
-[![CI](https://github.com/TangPhuHour/image-to-3d-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/TangPhuHour/image-to-3d-agent/actions/workflows/ci.yml)
+[![CI](https://github.com/azurinki/image-to-3d-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/azurinki/image-to-3d-agent/actions/workflows/ci.yml)
 [![Version](https://img.shields.io/badge/version-3.1.0-0f172a.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
@@ -101,7 +101,7 @@ flowchart LR
 
 ### 1. Clone & Verify (`~3s`, Zero `npm install`)
 ```bash
-git clone https://github.com/TangPhuHour/image-to-3d-agent.git
+git clone https://github.com/azurinki/image-to-3d-agent.git
 cd image-to-3d-agent
 npm run doctor   # Verify Node 18+, bundled Manifold WASM, image decoders & GPU status
 npm test         # Run 12 zero-dependency end-to-end tests across Tracks A, B, C & examples
@@ -109,8 +109,8 @@ npm test         # Run 12 zero-dependency end-to-end tests across Tracks A, B, C
 
 ### 2. Run Shipped Examples Immediately (`examples/`)
 ```bash
-# Track A (0 GPU, <0.7s): 80x120mm 3-Part AMS Pillow Sachet + STEP CAD export
-node scripts/cad-engine.mjs build examples/pillow-sachet-80x120/model.mjs --cad
+# Track A (0 GPU, <0.7s): 80x120mm 3-Part AMS Pillow Sachet
+node scripts/cad-engine.mjs build examples/pillow-sachet-80x120/model.mjs
 
 # Track A (0 GPU, <0.5s): 4-Part Multi-Color Schnauzer 3D Bust
 node scripts/cad-engine.mjs build examples/schnauzer-bust/model.mjs
@@ -241,7 +241,7 @@ Never required — everything finishes offline inside your IDE/CLI. Optional bro
 
 **Kimhour — Azurinki**
 Graphic Brand Designer · Web Designer · Junior AI Engineer
-Web 3D Studio: [https://3d.azurinki.com](https://3d.azurinki.com) · GitHub: [@TangPhuHour](https://github.com/TangPhuHour)
+Web 3D Studio: [https://3d.azurinki.com](https://3d.azurinki.com) · GitHub: [@azurinki](https://github.com/azurinki) · [@TangPhuHour](https://github.com/TangPhuHour)
 
 ---
 

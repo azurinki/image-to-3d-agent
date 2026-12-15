@@ -12,15 +12,16 @@ import { basename, dirname, extname, join, relative, resolve } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { exec, execFileSync, spawnSync } from 'node:child_process';
 import { deflateSync, inflateSync } from 'node:zlib';
-import ManifoldModule from '../../vostoklabs-3d-sandbox/node_modules/.pnpm/manifold-3d@3.5.1_@gltf-transform+core@4.4.1_@gltf-transform+extensions@4.4.1_@gltf-tra_7e18b27e6eb4de4a62c630784cb5a8ef/node_modules/manifold-3d/manifold.js';
+// Bundled into zero-install standalone `scripts/cad-engine.mjs` via esbuild alongside `scripts/manifold.wasm`.
+import ManifoldModule from 'manifold-3d';
 import {
   buildThreeMF,
   buildStl,
   buildObj,
   readModel,
   type ExportPart,
-} from '../../vostoklabs-3d-sandbox/packages/export/src/index';
-import { stlToStep } from '../../vostoklabs-3d-sandbox/packages/mesh-to-cad/src/index';
+} from '@azurinki/3d-export';
+import { stlToStep } from '@azurinki/mesh-to-cad';
 
 const SCRIPT_DIR = dirname(fileURLToPath(import.meta.url));
 const DEFAULT_WEB_URL = (process.env.CREATIVE_3D_SUITE_URL || 'https://3d.azurinki.com').replace(/\/+$/, '');

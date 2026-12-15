@@ -5,8 +5,8 @@ Run any of these straight from a fresh `git clone` (outputs land in `projects/` 
 ## 1. Track A — Exact-mm Multi-Color Parametric CAD (`0` GPU, `< 0.7s`)
 
 ```bash
-# 80x120mm 3-Part Flexible Pillow Packaging Sachet (.3mf + .stl + .obj + .scad + .step + preview.png)
-node scripts/cad-engine.mjs build examples/pillow-sachet-80x120/model.mjs --cad
+# 80x120mm 3-Part Flexible Pillow Packaging Sachet (.3mf + .stl + .obj + .scad + preview.png)
+node scripts/cad-engine.mjs build examples/pillow-sachet-80x120/model.mjs
 
 # 4-Part Multi-Color Schnauzer 3D Bust (non-overlapping AMS color booleans)
 node scripts/cad-engine.mjs build examples/schnauzer-bust/model.mjs
