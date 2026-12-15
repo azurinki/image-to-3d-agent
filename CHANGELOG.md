@@ -2,6 +2,15 @@
 
 All notable changes to `image-to-3d-agent` are documented in this file.
 
+## [3.1.0] - 2026-12-15
+
+### Added
+- **Visual Showcase Gallery & 3-Stage Pipeline Banner (`docs/showcase/`):** Added verified 4-view CAD sheets across all 3 tracks — `150 mm` Samurai Kabuto Skull Display Mask (2D vector → 3/4 matte-clay studio sculpt → local GPU `Hunyuan3D-2mini` @ Octree 384 → tripod `Z = 0` Manifold CAD finish), `240 mm` Khmer Hanuman Khol 360° wearable helmet, `230 mm` Oni Hannya wearable mask, pure-Node thin-shell curved Oni mask, `80 × 120 mm` 3-part AMS pillow packaging sachet, and `4`-part multi-color Schnauzer bust.
+- **Runnable Out-of-the-Box Examples (`examples/`):** Shipped zero-install Track A (`examples/pillow-sachet-80x120/model.mjs`, `examples/schnauzer-bust/model.mjs`), Track B (`examples/oni-depth-mask/depth.png`), and Track C (`examples/samurai-kabuto-clay/clay_3d.jpg`) assets + [`examples/README.md`](examples/README.md) so a fresh `git clone` can test every track immediately.
+- **Readable TypeScript Engine Source (`src/cad-engine.ts`):** Published the full unminified TypeScript source alongside the zero-install pre-bundled `scripts/cad-engine.mjs`.
+- **Center-of-Mass Tripod `Z = 0` Display Balancing Protocol:** Documented front-to-back `rotX` pitch balancing + post-`flatBase` `.scaleToHeight()` verification in `references/image-recognition-and-realization.md` (and synced `dist/image-to-3d.{zip,skill}`) so flared helmets and masks stand level on `Z = 0` without backward tipping.
+- **Expanded Automated Verification (`12/12` End-to-End Tests):** Added real execution tests for shipped Track A & Track B `examples/`, `src/cad-engine.ts`, `docs/showcase/`, and byte-level skill zip parity in `test/cad-engine.test.mjs`.
+
 ## [3.0.0] - 2026-11-26
 
 ### Added

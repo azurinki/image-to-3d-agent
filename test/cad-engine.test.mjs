@@ -267,5 +267,43 @@ describe('image-to-3d-agent end-to-end engine suite', () => {
     ]) {
       assert.ok(zipStr.includes(entry), `Missing ${entry} inside dist/image-to-3d.zip`);
     }
+    assert.ok(existsSync(join(REPO_ROOT, 'src', 'cad-engine.ts')), 'Readable TypeScript source src/cad-engine.ts must be tracked');
+    assert.ok(existsSync(join(REPO_ROOT, 'docs', 'showcase', 'samurai-kabuto-pipeline.jpg')), 'Showcase hero pipeline banner must exist');
+  });
+
+  it('shipped Track A example (pillow-sachet-80x120) builds exact 80x120mm 3-part watertight 3MF', () => {
+    const modelCopyDir = join(workDir, 'ex-sachet');
+    const initRes = parseJsonStdout(runCli(['init', 'sachet-ex', '--dir', modelCopyDir], { cwd: workDir }));
+    writeFileSync(initRes.modelFile, readFileSync(join(REPO_ROOT, 'examples', 'pillow-sachet-80x120', 'model.mjs')));
+    const res = parseJsonStdout(runCli(['build', initRes.modelFile], { cwd: workDir }));
+    assert.equal(res.ok, true);
+    assert.equal(res.watertightAll, true);
+    assert.equal(res.parts.length, 3);
+    assert.equal(res.dimensionsMm.x, 80);
+    assert.equal(res.dimensionsMm.z, 120);
+  });
+
+  it('shipped Track A example (schnauzer-bust) builds 4-part multi-color watertight bust', () => {
+    const modelCopyDir = join(workDir, 'ex-schnauzer');
+    const initRes = parseJsonStdout(runCli(['init', 'schnauzer-ex', '--dir', modelCopyDir], { cwd: workDir }));
+    writeFileSync(initRes.modelFile, readFileSync(join(REPO_ROOT, 'examples', 'schnauzer-bust', 'model.mjs')));
+    const res = parseJsonStdout(runCli(['build', initRes.modelFile], { cwd: workDir }));
+    assert.equal(res.ok, true);
+    assert.equal(res.watertightAll, true);
+    assert.equal(res.parts.length, 4);
+  });
+
+  it('shipped Track B example (oni-depth-mask/depth.png) sculpts watertight curved mask out of the box', () => {
+    const depthExample = join(REPO_ROOT, 'examples', 'oni-depth-mask', 'depth.png');
+    assert.ok(existsSync(depthExample));
+    const res = parseJsonStdout(
+      runCli(
+        ['sculpt', depthExample, '--slug', 'oni-example', '--dir', join(workDir, 'projects'), '--mode', 'mask', '--height', '200', '--depth', '28', '--wall', '4.0', '--res', '96', '--straps'],
+        { cwd: workDir },
+      ),
+    );
+    assert.equal(res.ok, true);
+    assert.equal(res.watertightAll, true);
+    assert.ok(Math.abs(res.dimensionsMm.z - 200) < 2);
   });
 });

@@ -1,17 +1,41 @@
 # Image to 3D Agent
 
 [![CI](https://github.com/TangPhuHour/image-to-3d-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/TangPhuHour/image-to-3d-agent/actions/workflows/ci.yml)
+[![Version](https://img.shields.io/badge/version-3.1.0-0f172a.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero Signup](https://img.shields.io/badge/Signup%20%2F%20Cloud%20API-Zero-black)](#three-100-local-tracks)
 
-Turn reference images into **watertight, 3D-printable models and editable parametric code** — **100% locally offline inside Claude Code, Antigravity (AGY), Cursor, or Codex**, with **zero signups, zero cloud 3D API keys, and zero external 3D apps**.
+Turn any reference image into **watertight, slicer-ready 3D models and editable parametric code** — **100% locally offline inside Claude Code, Antigravity (`agy`), Cursor, or Codex**, with **zero signups, zero cloud 3D API keys, zero `npm install`, and zero external 3D apps**.
+
+![2D Vector to 3/4 Matte-Clay to Watertight 150mm 3D CAD Pipeline](docs/showcase/samurai-kabuto-pipeline.jpg)
 
 - **Zero signup & `$0` forever:** No Hugging Face token, no cloud API billing, no rate limits, no browser hopping.
-- **Tiny zero-install core (`1.8 MB` repo / `372 KB` portable skill):** Runs on **Node.js 18+** alone (`0` `npm install`, `0` Blender, `0` OpenSCAD) using bundled **Manifold-3D WASM**.
-- **Optional Local GPU Track (`setup-gpu`):** One-command isolated setup unlocks **100% offline `Hunyuan3D-2mini`** on Apple Silicon Metal (`mps`) or NVIDIA (`cuda`) for true 360° volumetric organic 3D (real inward cavities, overhangs, and full-round geometry) — piped straight into Manifold-3D hollowing and slicer export.
-- **Built-in Visual Recognition & Verifier Loop:** Ships with [`references/image-recognition-and-realization.md`](references/image-recognition-and-realization.md) (4-pass visual deconstruction, smart questioning, and visual self-critique) plus a zero-dependency `npm test` suite and `doctor` health check.
-- **Real editable code + slicer exports:** Every project outputs **`model.mjs`** (parametric Manifold-3D JS), **`.scad`** (OpenSCAD Customizer wrapper), **`.3mf`** (multi-color AMS), **`.stl`**, **`.obj`**, optional **`.step`** (`--cad`), a **4-view `preview.png`** (`ISO 3/4 · FRONT · RIGHT · BACK`), and resumable **`state.json`**.
+- **Zero-install core (`Node.js 18+` only):** `0` `npm install`, `0` Blender, `0` OpenSCAD. Ships with bundled **Manifold-3D WASM** (`scripts/manifold.wasm`) + full readable TypeScript source ([`src/cad-engine.ts`](src/cad-engine.ts)).
+- **Optional Local GPU Track (`setup-gpu`):** One-command isolated setup unlocks **100% offline `Hunyuan3D-2mini`** on Apple Silicon Metal (`mps`) or NVIDIA (`cuda`) for true 360° volumetric organic 3D (real inward cavities, overhangs, tusks, horns, and full-round helmets) — piped straight into Manifold-3D hollowing, tripod `Z = 0` balancing, and slicer export.
+- **Visual Recognition, Smart Questioning & Self-Critique Loop:** Ships with [`references/image-recognition-and-realization.md`](references/image-recognition-and-realization.md) (4-pass visual deconstruction, 7-question self-check, smart max-3-question disambiguation, 2D-vector → 3/4 matte-clay bridge, and 4-view `preview.png` QA).
+- **Complete Slicer & CAD Deliverable Set:** Every build outputs editable **`model.mjs`** (Manifold-3D parametric JS), **`.scad`** (OpenSCAD Customizer wrapper), **`.3mf`** (multi-color Bambu/Orca/Prusa project), **`.stl`**, **`.obj`**, optional analytic **`.step`** (`--cad`), **4-view `preview.png`** (`ISO 3/4 · FRONT · RIGHT · BACK`), and `<2s` resumable **`state.json`**.
+
+---
+
+## Verified Showcase Gallery (100% Local Builds)
+
+Every build below was produced locally with `watertightAll: true` and verified via the automatic 4-view CAD sheet (`ISO 3/4 · FRONT · RIGHT · BACK`):
+
+| Samurai Kabuto Skull Display Mask (`150 mm` · Track C) | Khmer Hanuman Khol 360° Wearable Helmet (`240 mm` · Track C) |
+| :---: | :---: |
+| ![Samurai Kabuto Skull 150mm 4-View CAD](docs/showcase/samurai-kabuto-preview.png) | ![Hanuman Khol 240mm 360 Wearable Helmet](docs/showcase/hanuman-khol-helmet-preview.png) |
+| **2D Vector → 3/4 Clay → Local GPU (`Octree 384`) → Tripod `Z=0` Finish**<br>`156.4 × 131.9 × 150.0 mm` · `139,576` tris · Solid recessed eye cavities & 360° `shikoro` back | **Photo → Local GPU 360° → `4.5 mm` Hollow Wearable Shell + Bottom Neck Entry**<br>`182.7 × 244.0 × 240.0 mm` · Real open-mouth overhang, protruding snout & crown |
+
+| Oni Hannya Wearable Mask (`230 mm` · Track C) | Oni Thin-Shell Curved Front Mask (`225 mm` · Track B · `0` GPU) |
+| :---: | :---: |
+| ![Oni Clay3D Wearable Mask](docs/showcase/oni-clay3d-preview.png) | ![Oni Pure-Node Thin-Shell Mask](docs/showcase/oni-thin-shell-mask-preview.png) |
+| **2D Vector → 3/4 Clay → Local GPU → `4.2 mm` Hollow Back Shell + Strap Loops**<br>`161.6 × 102.7 × 230.0 mm` · `140,448` tris · True overhanging horns & tusks | **Pure-Node Heightmap Sculpt (`sculpt --mode mask`, `<1.5s` on CPU)**<br>`innerFollow: 0.82` uniform thin wall · Cut-through eye holes + tucked strap loops |
+
+| Flexible Pillow Packaging Sachet (`80 × 120 mm` · Track A · `0` GPU) | Multi-Color Schnauzer 3D Bust (`79 mm` · Track A · `0` GPU) |
+| :---: | :---: |
+| ![Pillow Sachet 80x120mm 3-Part AMS CAD](docs/showcase/pillow-sachet-80x120-preview.png) | ![Schnauzer 4-Part Multi-Color Bust](docs/showcase/schnauzer-bust-preview.png) |
+| **Exact-mm Coded CAD ([`examples/pillow-sachet-80x120/model.mjs`](examples/pillow-sachet-80x120/model.mjs), `<0.6s`)**<br>`80.0 × 19.4 × 120.0 mm` · `3` non-overlapping AMS color parts · Serrated crimp teeth & rear fin | **Multi-Part Coded CAD ([`examples/schnauzer-bust/model.mjs`](examples/schnauzer-bust/model.mjs), `<0.5s`)**<br>`78.7 × 71.3 × 71.4 mm` · `4` non-overlapping AMS color parts (`hull`, `loft`, `mirrorPair`, `subtract`) |
 
 ---
 
@@ -22,8 +46,8 @@ flowchart LR
     IMG["Reference Image"] --> REC["4-Pass Image Recognition<br/>(Archetype · Angle · Scale · Anatomy)"]
     REC -->|Exact-mm CAD| TA["Track A: Manifold-3D CAD<br/>init + build model.mjs (0 GPU)"]
     REC -->|2.5D Relief / Thin Front Mask| TB["Track B: Pure-Node Sculpt<br/>sculpt --mode relief / mask (0 GPU)"]
-    REC -->|True 360° Organic Volumetric| TC["Track C: Local GPU 3D<br/>Hunyuan3D-2mini -> finish"]
-    TA --> VER["Manifold-3D Verifier<br/>watertightAll + 4-view preview.png"]
+    REC -->|2D Vector -> 3/4 Clay or 3D Photo| TC["Track C: Local GPU 3D<br/>Hunyuan3D-2mini -> finish"]
+    TA --> VER["Manifold-3D Verifier<br/>watertightAll + Tripod Z=0 + 4-view preview.png"]
     TB --> VER
     TC --> VER
     VER --> OUT["model.mjs · .scad · .3mf · .stl · .obj · .step · state.json"]
@@ -31,58 +55,105 @@ flowchart LR
 
 ---
 
-## Three 100% Local Tracks
+## Three 100% Local Tracks & Full Capability Matrix
 
-| Track | Local Engine | Best For | Requirements |
+| Track | Local Engine | Best For | Hardware Needed |
 | :--- | :--- | :--- | :--- |
-| **Track A — Coded Parametric CAD** | `init` + `build model.mjs` (Manifold-3D WASM) | Packaging die-cuts, boxes, stands, mounts, enclosures, vases, lamps, mechanical parts | Node.js 18+ only (`0` GPU) |
-| **Track B — 2.5D Relief & Thin-Shell Mask** | `sculpt --mode relief\|mask` (Pure Node.js) | Medallions, coins, plaques, backlit lithophanes, lightweight curved front face masks | Node.js 18+ only (`0` GPU) |
-| **Track C — True 360° Volumetric 3D + Mesh CAD** | `generate` (Local GPU `Hunyuan3D-2mini`) → `finish` (Manifold-3D) | Full-head wearable helmets, ornate masks with deep cavities/overhangs, characters, busts, organic 3D products — or wrapping any existing `.glb`/`.stl`/`.obj` | `finish`: Node.js 18+ only · `generate`: optional one-time `setup-gpu` (`~4.8 GB` in `~/.cache/`) |
+| **Track A — Coded Parametric CAD** | `init` + `build model.mjs` (Manifold-3D WASM) | Packaging die-cuts (`80×120mm` sachets), boxes, stands, mounts, enclosures, revolved vessels/lamps, brackets, multi-color geometric busts | Node.js 18+ only (`0` GPU) |
+| **Track B — 2.5D Relief & Thin-Shell Mask** | `sculpt --mode relief\|mask` (Pure Node.js) | Coins, crests, emblems, wall plaques, backlit photo lithophanes (`--invert`), sleek thin-shell curved front face masks (`innerFollow: 0.82`) | Node.js 18+ only (`0` GPU) |
+| **Track C — True 360° Volumetric 3D + Mesh CAD** | `generate` (Local GPU `Hunyuan3D-2mini`) → `finish` (Manifold-3D) | Full-head wearable helmets, ornate samurai/oni/khol masks with deep cavities & overhangs, characters, busts, creatures — or wrapping any existing `.glb`/`.stl`/`.obj` | `finish`: Node.js 18+ only · `generate`: one-time `setup-gpu` (`~3.8 GB` fp16 weights in `~/.cache/`) |
+
+### What Ships Inside the Box
+
+- **9 Zero-Friction CLI Commands:** `doctor`, `init`, `build`, `sculpt`, `setup-gpu`, `generate`, `finish`, `list`, `resume`.
+- **Rich Parametric CAD DSL ([`references/cad-api.md`](references/cad-api.md)):**
+  - **3D Primitives:** `box`, `roundedBox`, `filletBox` (all 12 edges + 8 corners), `cylinder`, `cone`, `sphere`, `ellipsoid`, `capsule`, `torus`, `wedge`.
+  - **Sweeps & Surfaces:** `revolve` (`360°` or partial lathe), `loft` (multi-section organic bodies/pouches), `tube` (3D polyline sweep with variable radius tapering), `extrude` (2D polygons + holes with twist/scale).
+  - **Watertight CSG & Symmetry:** `union`, `subtract`, `intersect`, `hull`, `mirrorPair`, `radialArray`, `linearArray`, `.warp()`, `.smooth()`, `.refine()`, `.ground()`, `.centerXY()`, `.scaleToHeight()`, `.scaleToMaxDim()`.
+  - **Image & Mesh Finishing:** `curvedMaskFromImage`, `reliefFromImage`, `importMesh` (`.glb`/`.stl`/`.obj`/`.3mf` with automatic Y-up → Z-up & UV seam welding), `makeWearable` (`back` or `bottom` entry + optional flush strap loops), `flatBase`.
+- **6 Slicer & CAD Output Formats per Build:**
+  - **`.3mf`** — Multi-part color-assigned Bambu Studio / OrcaSlicer / PrusaSlicer project archive (with non-overlapping boolean part support for AMS printing).
+  - **`.stl`** — Binary watertight triangle mesh.
+  - **`.obj`** — Wavefront mesh for DCC / web viewers.
+  - **`.scad`** — OpenSCAD Customizer wrapper synced with `params`.
+  - **`.step`** — Optional analytic B-Rep CAD export via `--cad`.
+  - **`preview.png` & `state.json`** — Pure-Node software-rasterized 4-view (`ISO 3/4 · FRONT · RIGHT · BACK`) inspection sheet with dimension/volume footer + instant `<2s` session resume state.
+- **Built-In Engineering Safeguards:**
+  - **2D-Vector → 3/4-Clay Bridge:** Prevents flat cartoon/vector art from reconstructing as `~13 mm` flat stickers on neural 3D models.
+  - **Connected-Component Ink-Line Protection (`minHolePixels`):** Prevents thin black cartoon strokes from slicing trenches through Track B masks while still cutting real eye openings.
+  - **Center-of-Mass Tripod `Z = 0` Balancing:** Aligns front sweeps and rear helmet/armor skirts simultaneously onto `Z = 0` (`rotX` pitch + `flatBase` + post-trim `scaleToHeight`) so display pieces never tip backward on a desk.
 
 ---
 
-## Measured Local Performance & Verified Behavior
+## Supported AI Harnesses & Install Modes
+
+| Harness / Mode | Auto-Loaded Manifest in Repo | Slash / Chat Trigger |
+| :--- | :--- | :--- |
+| **Antigravity (`agy` IDE & CLI)** | [`GEMINI.md`](GEMINI.md) + [`SKILL.md`](SKILL.md) (or unzip to `~/.agents/skills/image-to-3d/`) | `/image-to-3d` + attach reference image |
+| **Claude Code** | [`CLAUDE.md`](CLAUDE.md) + [`.claude-plugin/plugin.json`](.claude-plugin/plugin.json) (or `~/.claude/skills/image-to-3d/`) | `/image-to-3d` + attach reference image |
+| **Cursor** | [`.cursor/rules/image-to-3d.mdc`](.cursor/rules/image-to-3d.mdc) | Attach image in Composer / Agent chat |
+| **OpenAI Codex CLI** | [`AGENTS.md`](AGENTS.md) + [`SKILL.md`](SKILL.md) | Reference image path + prompt |
+| **Standalone Terminal CLI** | [`package.json`](package.json) / `node scripts/cad-engine.mjs` | `npm run doctor`, `npm test`, `node scripts/cad-engine.mjs ...` |
+
+---
+
+## Quick Start & Runnable Examples (`0` Install)
+
+### 1. Clone & Verify (`~3s`, Zero `npm install`)
+```bash
+git clone https://github.com/TangPhuHour/image-to-3d-agent.git
+cd image-to-3d-agent
+npm run doctor   # Verify Node 18+, bundled Manifold WASM, image decoders & GPU status
+npm test         # Run 12 zero-dependency end-to-end tests across Tracks A, B, C & examples
+```
+
+### 2. Run Shipped Examples Immediately (`examples/`)
+```bash
+# Track A (0 GPU, <0.7s): 80x120mm 3-Part AMS Pillow Sachet + STEP CAD export
+node scripts/cad-engine.mjs build examples/pillow-sachet-80x120/model.mjs --cad
+
+# Track A (0 GPU, <0.5s): 4-Part Multi-Color Schnauzer 3D Bust
+node scripts/cad-engine.mjs build examples/schnauzer-bust/model.mjs
+
+# Track B (0 GPU, <1.5s): Pure-Node Thin-Shell Curved Wearable Oni Mask + Strap Loops
+node scripts/cad-engine.mjs sculpt examples/oni-depth-mask/depth.png \
+  --slug demo-oni-mask --mode mask --height 225 --depth 30 --wall 4.0 --arc 136 --res 180 --straps
+
+# Track B (0 GPU, <1.0s): Flat Sculpted Wall Relief Plaque
+node scripts/cad-engine.mjs sculpt examples/oni-depth-mask/depth.png \
+  --slug demo-oni-plaque --mode relief --height 120 --depth 5 --wall 2.6 --res 160
+
+# Track C (Optional Local GPU — Apple Silicon MPS / NVIDIA CUDA):
+node scripts/cad-engine.mjs setup-gpu
+node scripts/cad-engine.mjs generate examples/samurai-kabuto-clay/clay_3d.jpg \
+  --slug demo-samurai-kabuto --height 150 --flat-base --rot 78.5,0,0
+```
+
+### 3. Install Globally as a Portable Agent Skill
+```bash
+# Antigravity / Codex / Universal ~/.agents:
+unzip -o dist/image-to-3d.zip -d ~/.agents/skills/
+
+# Claude Code:
+unzip -o dist/image-to-3d.zip -d ~/.claude/skills/
+```
+
+---
+
+## Measured Local Performance
 
 Measured locally on **Apple M5 Pro (`24 GB` unified memory, macOS `arm64`, Node `26`)**:
 
 | Pipeline | Typical Speed | Output Geometry | Watertight |
 | :--- | :---: | :--- | :---: |
-| **Track A (`build` parametric CAD + `--cad` STEP)** | **`< 0.7s`** (CPU) | Exact-mm multi-part `.3mf` + `.step` | `watertightAll: true` |
+| **Track A (`build` parametric CAD + `--cad` STEP)** | **`< 0.7s`** (CPU) | Exact-mm multi-part `.3mf` + `.stl` + `.scad` + `.step` | `watertightAll: true` |
 | **Track B (`sculpt --mode relief` / thin-shell `--mode mask`)** | **`< 1.8s`** (CPU) | `45k–97k` tris, uniform thin wall (`~60%` lighter than solid back) | `watertightAll: true` |
-| **Track C (`generate` `Hunyuan3D-2mini` fp16 + Manifold hollow)** | **`~6s` diffusion + `0.3s` decode + `2.8s` hollow** (`~25–60s` cold load) | `100k–190k` tris, true 360° cavities, overhangs & bottom/back wearable entry | `watertightAll: true` |
-| **Automated End-to-End Test Suite (`npm test`)** | **`~3.2s`** (CPU, `0` deps) | `9/9` real CLI tests across Tracks A, B, C, `doctor`, `list`/`resume` & skill zip | `100%` pass |
-
-### Known Failure Modes & Built-In Safeguards
-- **Flat 2D vector art / cartoons fed directly to Track C (`generate`):** Neural 3D models interpret flat 2D line-art as thin flat cutouts (`~13mm` stickers). The built-in recognition guide instructs image-capable agents to convert flat 2D art into a **3/4 matte-clay studio render** before running `generate` (or use Track B `--mode mask` on text-only CLIs).
-- **Cartoon black ink lines on Track B (`sculpt --mode mask`):** Connected-component hole area filtering (`minHolePixels`) prevents thin black drawing strokes from punching slits through the shell while still cleanly cutting large eye openings.
-- **Bundled engine transparency:** `scripts/cad-engine.mjs` is pre-bundled with `manifold.wasm` so users need zero `npm install`; `scripts/local-3d-gpu.py` and `test/cad-engine.test.mjs` are plain readable source files.
+| **Track C (`generate` `Hunyuan3D-2mini` fp16 + Manifold CAD finish)** | **`~7s` diffusion + `1s` decode + `2.5s` CAD** *(Octree 320–384)* | `100k–140k` tris, true 360° cavities, overhangs, hollowing & `Z=0` base | `watertightAll: true` |
+| **Automated End-to-End Test Suite (`npm test`)** | **`~4.5s`** (CPU, `0` deps) | `12/12` real CLI tests across Tracks A, B, C, runnable `examples/` & zip parity | `100%` pass |
 
 ---
 
-## Quick Start
-
-### Option 1 — Repo Mode (`Claude Code` · `Antigravity` · `Cursor` · `Codex`)
-```bash
-git clone https://github.com/TangPhuHour/image-to-3d-agent.git
-cd image-to-3d-agent
-npm run doctor   # Verify Node 18+, WASM kernel, image decoders & GPU status
-npm test         # Run zero-dependency end-to-end test suite (~3s)
-```
-Open the folder in **Claude Code**, **Antigravity (AGY)**, **Cursor**, or **Codex** — native manifests (`SKILL.md`, `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `.cursor/rules/image-to-3d.mdc`, `.claude-plugin/plugin.json`) load automatically.
-
-### Option 2 — Portable Skill Mode (Global Agent Skill)
-Unzip `dist/image-to-3d.zip` into your agent's skills directory (or install `dist/image-to-3d.skill`):
-```bash
-unzip dist/image-to-3d.zip -d ~/.agents/skills/
-# or for Claude Code:
-unzip dist/image-to-3d.zip -d ~/.claude/skills/
-```
-
-Attach any image in chat and describe what you want (e.g., *"turn this into a printable 3D model"*, *"make this 120mm tall with a flat base"*, or *"hollow it for wearing with a 4.2mm wall"*).
-
----
-
-## CLI Reference (Run Automatically by Your Agent)
+## CLI Reference
 
 ```bash
 # Environment Health Check & Automated Verification
@@ -91,24 +162,25 @@ npm test
 
 # Track A — Exact-mm Coded 3D CAD
 node scripts/cad-engine.mjs init <slug> --image <path/to/image> --title "<Title>"
-node scripts/cad-engine.mjs build projects/<slug>/model.mjs --note "v1 initial build"
+node scripts/cad-engine.mjs build projects/<slug>/model.mjs --cad --note "v1 initial build"
 
-# Track B — 2.5D Relief, Lithophane, or Thin-Shell Curved Front Mask (Pure Node.js)
+# Track B — 2.5D Relief, Backlit Lithophane (--invert), or Thin-Shell Curved Front Mask (0 GPU)
 node scripts/cad-engine.mjs sculpt <depth-or-image.png> --slug <slug> --mode relief --height 120 --depth 5 --wall 2.6
-node scripts/cad-engine.mjs sculpt <depth-or-image.png> --slug <slug> --mode mask --height 230 --depth 32 --wall 4.0 --arc 136 --straps
+node scripts/cad-engine.mjs sculpt <photo.png> --slug <slug> --mode relief --invert --height 130 --depth 2.4 --wall 0.8
+node scripts/cad-engine.mjs sculpt <depth.png> --slug <slug> --mode mask --height 230 --depth 32 --wall 4.0 --arc 136 --straps
 
 # Track C — True 360° Volumetric Organic 3D on Your Local GPU (Apple Silicon MPS / NVIDIA CUDA)
 node scripts/cad-engine.mjs setup-gpu
+node scripts/cad-engine.mjs generate <path/to/image> --slug <slug> --octree 384 --target-faces 140000 --height 150 --flat-base
 node scripts/cad-engine.mjs generate <path/to/image> --slug <slug> --height 240 --wearable --wall 4.5 --entry bottom
-node scripts/cad-engine.mjs generate <path/to/image> --slug <slug> --height 160 --flat-base
 
 # Track C (No GPU) — Wrap Any Existing Local .glb / .stl / .obj Into Editable Parametric Code
 node scripts/cad-engine.mjs finish <path/to/mesh.glb> --slug <slug> --height 210 --wearable --wall 4.2 --entry back --straps
 
-# Instant Resume & Parameter Tweaks (<2s rebuild)
+# Instant Session Resume & Parameter Tweaks (<2s rebuild)
 node scripts/cad-engine.mjs list
 node scripts/cad-engine.mjs resume <slug>
-node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=240 --param wallMm=4.5
+node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=180 --param hollowCavity=true
 ```
 
 ---
@@ -116,24 +188,32 @@ node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=240
 ## Repository Structure
 
 ```text
-├── SKILL.md                                     # Portable agent skill instructions
-├── CLAUDE.md / GEMINI.md / AGENTS.md            # Auto-loaded harness rules
+├── SKILL.md                                     # Portable agent skill entrypoint
+├── CLAUDE.md / GEMINI.md / AGENTS.md            # Auto-loaded agent rules (Claude · AGY · Codex)
 ├── .claude-plugin/plugin.json                   # Native Claude Code plugin manifest
 ├── .cursor/rules/image-to-3d.mdc                # Native Cursor rule manifest
 ├── .github/workflows/ci.yml                     # Cross-platform CI (Ubuntu · macOS · Windows)
+├── docs/showcase/                               # Verified 4-view CAD previews & 3-stage pipeline banner
+├── examples/                                    # Ready-to-run Track A, B & C examples (0 install)
+│   ├── pillow-sachet-80x120/model.mjs           # 3-part multi-color 80x120mm flexible pouch CAD
+│   ├── schnauzer-bust/model.mjs                 # 4-part multi-color parametric character bust
+│   ├── oni-depth-mask/depth.png                 # Pure-PNG depth map for Track B mask & relief
+│   └── samurai-kabuto-clay/clay_3d.jpg          # 3/4 matte-clay render for Track C local GPU 3D
 ├── references/
-│   ├── image-recognition-and-realization.md     # 4-pass visual reading, questioning & QA protocol
-│   ├── cad-api.md                               # Manifold-3D parametric JS API reference
-│   └── workflow-and-resume.md                   # Self-critique & low-token resume workflow
+│   ├── image-recognition-and-realization.md     # 4-pass visual reading, questioning & tripod QA protocol
+│   ├── cad-api.md                               # Manifold-3D parametric JS DSL reference
+│   └── workflow-and-resume.md                   # Visual self-critique & low-token resume workflow
+├── src/
+│   └── cad-engine.ts                            # Full readable TypeScript source of the CAD/sculpt engine
 ├── scripts/
-│   ├── cad-engine.mjs                           # Bundled zero-dependency Node.js CAD/export engine
+│   ├── cad-engine.mjs                           # Pre-bundled zero-dependency Node.js CLI engine
 │   ├── manifold.wasm                            # Bundled Manifold-3D WebAssembly kernel
-│   └── local-3d-gpu.py                          # Optional offline Hunyuan3D-2mini GPU runner
+│   └── local-3d-gpu.py                          # Offline Hunyuan3D-2mini GPU runner (MPS / CUDA / CPU)
 ├── test/
-│   └── cad-engine.test.mjs                      # Zero-dependency Node.js end-to-end test suite
+│   └── cad-engine.test.mjs                      # 12 zero-dependency Node.js end-to-end tests
 ├── dist/
-│   ├── image-to-3d.zip                          # Portable skill archive (~372 KB)
-│   └── image-to-3d.skill                        # Claude / Agent skill package (~372 KB)
+│   ├── image-to-3d.zip                          # Portable skill archive (~373 KB)
+│   └── image-to-3d.skill                        # Portable Claude / Agent skill package (~373 KB)
 ├── CHANGELOG.md
 ├── LICENSE                                      # MIT License
 └── package.json
@@ -143,17 +223,17 @@ node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=240
 
 ## Requirements & Platform Notes
 
-- **Core (Tracks A, B & `finish`):** **Node.js 18+** only (`0` npm installs). PNG images decode natively in pure JavaScript on macOS, Linux, and Windows; JPG/WebP auto-convert via macOS `sips`, Python Pillow, ImageMagick, or `ffmpeg` (pass PNG on bare machines without those helpers).
+- **Core (Tracks A, B, `examples/` & `finish`):** **Node.js 18+** only (`0` npm installs). PNG images decode natively in pure JavaScript on macOS, Linux, and Windows; JPG/WebP auto-convert via macOS `sips`, Python Pillow, ImageMagick, or `ffmpeg`.
 - **Optional Local GPU (`setup-gpu` + `generate`):** Python 3.10+ (or `uv` for automatic Python 3.11 provisioning) + Apple Silicon Mac (`16 GB+` unified memory recommended) or NVIDIA GPU (`6 GB+` VRAM). Open weights (`tencent/Hunyuan3D-2mini`, `~3.8 GB` fp16) download once to `~/.cache/huggingface/` with zero signup and run 100% offline afterward.
 
 ---
 
-## Optional Browser Tools ([`https://3d.azurinki.com`](https://3d.azurinki.com))
+## Optional Browser Companion ([`https://3d.azurinki.com`](https://3d.azurinki.com))
 
-Never required — everything finishes inside your IDE/CLI. Optional links if you want browser-based inspection or conversion afterward:
-- **3D Orbit, Materials & Photo Shoot:** `https://3d.azurinki.com/#/render-studio` *(drop `.3mf` or `.stl`)*
-- **Convert STL → Editable STEP CAD:** `https://3d.azurinki.com/#/stl-to-step` *(drop `.stl`)*
-- **Print Weight & Cost Estimate:** `https://3d.azurinki.com/#/price-calculator` *(drop `.stl`)*
+Never required — everything finishes offline inside your IDE/CLI. Optional browser tools if you want web studio renders, analytic STEP conversion, or print pricing afterward:
+- **3D Orbit, Materials & Photo Shoot:** [https://3d.azurinki.com/#/render-studio](https://3d.azurinki.com/#/render-studio) *(drop `.3mf` or `.stl`)*
+- **Convert STL → Editable STEP CAD:** [https://3d.azurinki.com/#/stl-to-step](https://3d.azurinki.com/#/stl-to-step) *(drop `.stl`)*
+- **Print Weight & Cost Estimate:** [https://3d.azurinki.com/#/price-calculator](https://3d.azurinki.com/#/price-calculator) *(drop `.stl`)*
 
 ---
 
@@ -161,7 +241,7 @@ Never required — everything finishes inside your IDE/CLI. Optional links if yo
 
 **Kimhour — Azurinki**
 Graphic Brand Designer · Web Designer · Junior AI Engineer
-Web 3D Studio: [`https://3d.azurinki.com`](https://3d.azurinki.com) · GitHub: [`@TangPhuHour`](https://github.com/TangPhuHour)
+Web 3D Studio: [https://3d.azurinki.com](https://3d.azurinki.com) · GitHub: [@TangPhuHour](https://github.com/TangPhuHour)
 
 ---
 
