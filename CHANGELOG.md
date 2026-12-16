@@ -2,6 +2,18 @@
 
 All notable changes to `image-to-3d-agent` are documented in this file.
 
+## [3.1.1] - 2026-12-16
+
+### Added
+- **Unified All-in-One Package Installer (`scripts/install.mjs` & `npx --yes github:azurinki/image-to-3d-agent`):** Installs the complete self-contained package (`SKILL.md`, `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `.claude-plugin`, `.cursor/rules`, `scripts/`, `references/`, `examples/`, `docs/showcase/`, `src/`, `test/`, `INSTALL.md`, `README.md`) into `~/.agents/skills/image-to-3d` and `~/.claude/skills/image-to-3d` as a single unit, with automatic post-install `doctor` verification and optional `--gpu` / `--cursor` flags.
+- **Full-Package Portable Archives (`dist/image-to-3d.zip` & `dist/image-to-3d.skill`):** Upgraded via pure-Node deterministic PKZIP builder (`npm run pack-dist`) so offline zip/`.skill` installs ship the entire unified package rather than partial skill files.
+- **Cross-Platform Installation Guide ([`INSTALL.md`](INSTALL.md)):** Step-by-step installation & verification instructions for macOS, Windows (PowerShell / CMD), and Linux.
+
+### Fixed
+- **Windows Node 20 `npm test` Runner:** Replaced shell-unexpanded `node --test test/*.test.mjs` glob in `package.json` with explicit `node --test test/cad-engine.test.mjs` so Windows `cmd.exe` runs cleanly on Node 20 and Node 22.
+- **Windows CRLF Line-Ending Compatibility:** Added `.gitattributes` (`eol=lf`) and CRLF-tolerant frontmatter & retry-safe temp cleanup in `test/cad-engine.test.mjs` (`13/13` tests passing across Windows, macOS, and Ubuntu).
+- **GitHub Actions CI Matrix Reliability (`.github/workflows/ci.yml`):** Added branch `concurrency` cancellation (preventing back-to-back pushes from saturating macOS arm64 runner queues) and upgraded to `actions/checkout@v7` and `actions/setup-node@v7` (eliminating Node 20 deprecation warnings).
+
 ## [3.1.0] - 2026-12-15
 
 ### Added

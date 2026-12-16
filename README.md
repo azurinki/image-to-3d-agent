@@ -1,7 +1,7 @@
 # Image to 3D Agent
 
 [![CI](https://github.com/azurinki/image-to-3d-agent/actions/workflows/ci.yml/badge.svg)](https://github.com/azurinki/image-to-3d-agent/actions/workflows/ci.yml)
-[![Version](https://img.shields.io/badge/version-3.1.0-0f172a.svg)](CHANGELOG.md)
+[![Version](https://img.shields.io/badge/version-3.1.1-0f172a.svg)](CHANGELOG.md)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
 [![Node.js 18+](https://img.shields.io/badge/Node.js-18%2B-339933?logo=node.js&logoColor=white)](https://nodejs.org)
 [![Zero Signup](https://img.shields.io/badge/Signup%20%2F%20Cloud%20API-Zero-black)](#three-100-local-tracks)
@@ -32,10 +32,10 @@ Every build below was produced locally with `watertightAll: true` and verified v
 | ![Oni Pure-Node Thin-Shell Mask](docs/showcase/oni-thin-shell-mask-preview.png) | ![Pillow Sachet 80x120mm 3-Part AMS CAD](docs/showcase/pillow-sachet-80x120-preview.png) |
 | **Pure-Node Heightmap Sculpt (`sculpt --mode mask`, `<1.5s` on CPU)**<br>`innerFollow: 0.82` uniform thin wall · Cut-through eye holes + tucked strap loops | **Exact-mm Coded CAD ([`examples/pillow-sachet-80x120/model.mjs`](examples/pillow-sachet-80x120/model.mjs), `<0.6s`)**<br>`80.0 × 19.4 × 120.0 mm` · `3` non-overlapping AMS color parts · Serrated crimp teeth & rear fin |
 
-| Multi-Color Schnauzer 3D Bust (`79 mm` · Track A · `0` GPU) | Multi-Harness Portable Skill (`373 KB` · `0` Install) |
+| Multi-Color Schnauzer 3D Bust (`79 mm` · Track A · `0` GPU) | Unified 1-Package Distribution (`0` Install · Cross-Platform) |
 | :---: | :---: |
-| ![Schnauzer 4-Part Multi-Color Bust](docs/showcase/schnauzer-bust-preview.png) | **Runs natively in Claude Code, Antigravity (`agy`), Cursor & Codex**<br>Includes `SKILL.md`, `CLAUDE.md`, `GEMINI.md`, `AGENTS.md`, `.cursor/rules`, `.claude-plugin`, and `12/12` automated E2E tests (`npm test`). |
-| **Multi-Part Coded CAD ([`examples/schnauzer-bust/model.mjs`](examples/schnauzer-bust/model.mjs), `<0.5s`)**<br>`78.7 × 71.3 × 71.4 mm` · `4` non-overlapping AMS color parts (`hull`, `loft`, `mirrorPair`, `subtract`) | `unzip -o dist/image-to-3d.zip -d ~/.agents/skills/` |
+| ![Schnauzer 4-Part Multi-Color Bust](docs/showcase/schnauzer-bust-preview.png) | **Installs complete package in 1 command across Claude Code, Antigravity (`agy`), Cursor & Codex**<br>Bundles engine, WASM, GPU script, IDE manifests, references, examples & `13/13` E2E tests into one self-contained unit. |
+| **Multi-Part Coded CAD ([`examples/schnauzer-bust/model.mjs`](examples/schnauzer-bust/model.mjs), `<0.5s`)**<br>`78.7 × 71.3 × 71.4 mm` · `4` non-overlapping AMS color parts (`hull`, `loft`, `mirrorPair`, `subtract`) | `npx --yes github:azurinki/image-to-3d-agent` |
 
 ---
 
@@ -97,17 +97,50 @@ flowchart LR
 
 ---
 
-## Quick Start & Runnable Examples (`0` Install)
+## Installation — 1 Complete Unified Package (`macOS` · `Windows` · `Linux`)
 
-### 1. Clone & Verify (`~3s`, Zero `npm install`)
+Every install method below delivers the **entire self-contained `image-to-3d` package as one unit** (Manifold-3D WASM kernel, pure-Node CAD/sculpt CLI, offline GPU runner, `SKILL.md` + `CLAUDE.md` + `GEMINI.md` + `AGENTS.md` + `.claude-plugin` + `.cursor/rules`, references, runnable `examples/`, and `13/13` self-tests — **never split into separate downloads**). Full details in **[`INSTALL.md`](INSTALL.md)**.
+
+### Option A — 1-Command Full Package Install (`Recommended`)
+Installs the complete unified package into **both** `~/.agents/skills/image-to-3d` (Antigravity `agy`, Codex, universal Agent Skills) and `~/.claude/skills/image-to-3d` (Claude Code), then runs `doctor` automatically:
+
+```bash
+npx --yes github:azurinki/image-to-3d-agent
+```
+
+- **Include offline 360° Local GPU sculpting (`Hunyuan3D-2mini`) in the same command:**
+  ```bash
+  npx --yes github:azurinki/image-to-3d-agent --gpu
+  ```
+- **Target a single harness or add Cursor workspace rules:**
+  ```bash
+  npx --yes github:azurinki/image-to-3d-agent --target agy      # ~/.agents/skills/image-to-3d only
+  npx --yes github:azurinki/image-to-3d-agent --target claude   # ~/.claude/skills/image-to-3d only
+  npx --yes github:azurinki/image-to-3d-agent --cursor .        # also installs .cursor/rules/image-to-3d.mdc
+  ```
+
+### Option B — Clone Repo + Run Unified Installer (`0` `npm install`)
 ```bash
 git clone https://github.com/azurinki/image-to-3d-agent.git
 cd image-to-3d-agent
-npm run doctor   # Verify Node 18+, bundled Manifold WASM, image decoders & GPU status
-npm test         # Run 12 zero-dependency end-to-end tests across Tracks A, B, C & examples
+npm run setup        # Installs full 1-package skill globally + verifies Manifold WASM doctor
+npm test             # Runs 13 zero-dependency end-to-end tests (~4s)
+# Optional: npm run setup:gpu
 ```
 
-### 2. Run Shipped Examples Immediately (`examples/`)
+### Option C — Single-File Offline Package (`dist/image-to-3d.zip` / `dist/image-to-3d.skill`)
+```bash
+# macOS / Linux:
+mkdir -p ~/.agents/skills && unzip -o dist/image-to-3d.zip -d ~/.agents/skills/
+mkdir -p ~/.claude/skills && unzip -o dist/image-to-3d.zip -d ~/.claude/skills/
+```
+```powershell
+# Windows PowerShell:
+New-Item -ItemType Directory -Force "$HOME\.agents\skills" | Out-Null
+Expand-Archive -LiteralPath .\dist\image-to-3d.zip -DestinationPath "$HOME\.agents\skills" -Force
+```
+
+### Try Shipped Examples Immediately (`examples/`)
 ```bash
 # Track A (0 GPU, <0.7s): 80x120mm 3-Part AMS Pillow Sachet
 node scripts/cad-engine.mjs build examples/pillow-sachet-80x120/model.mjs
@@ -129,15 +162,6 @@ node scripts/cad-engine.mjs generate examples/oni-clay3d/clay_3d.jpg \
   --slug demo-oni-clay3d --height 230 --wearable --wall 4.2 --entry back --straps
 ```
 
-### 3. Install Globally as a Portable Agent Skill
-```bash
-# Antigravity / Codex / Universal ~/.agents:
-unzip -o dist/image-to-3d.zip -d ~/.agents/skills/
-
-# Claude Code:
-unzip -o dist/image-to-3d.zip -d ~/.claude/skills/
-```
-
 ---
 
 ## Measured Local Performance
@@ -149,7 +173,7 @@ Measured locally on **Apple M5 Pro (`24 GB` unified memory, macOS `arm64`, Node 
 | **Track A (`build` parametric CAD + `--cad` STEP)** | **`< 0.7s`** (CPU) | Exact-mm multi-part `.3mf` + `.stl` + `.scad` + `.step` | `watertightAll: true` |
 | **Track B (`sculpt --mode relief` / thin-shell `--mode mask`)** | **`< 1.8s`** (CPU) | `45k–97k` tris, uniform thin wall (`~60%` lighter than solid back) | `watertightAll: true` |
 | **Track C (`generate` `Hunyuan3D-2mini` fp16 + Manifold CAD finish)** | **`~7s` diffusion + `1s` decode + `2.5s` CAD** *(Octree 320–384)* | `100k–140k` tris, true 360° cavities, overhangs, hollowing & `Z=0` base | `watertightAll: true` |
-| **Automated End-to-End Test Suite (`npm test`)** | **`~4.5s`** (CPU, `0` deps) | `12/12` real CLI tests across Tracks A, B, C, runnable `examples/` & zip parity | `100%` pass |
+| **Automated End-to-End Test Suite (`npm test`)** | **`~4.5s`** (CPU, `0` deps) | `13/13` real CLI tests across Tracks A, B, C, runnable `examples/`, unified installer & zip parity | `100%` pass |
 
 ---
 
@@ -189,6 +213,7 @@ node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=180
 
 ```text
 ├── SKILL.md                                     # Portable agent skill entrypoint
+├── INSTALL.md                                   # Cross-platform 1-package install guide (macOS · Windows · Linux)
 ├── CLAUDE.md / GEMINI.md / AGENTS.md            # Auto-loaded agent rules (Claude · AGY · Codex)
 ├── .claude-plugin/plugin.json                   # Native Claude Code plugin manifest
 ├── .cursor/rules/image-to-3d.mdc                # Native Cursor rule manifest
@@ -206,14 +231,15 @@ node scripts/cad-engine.mjs build projects/<slug>/model.mjs --param heightMm=180
 ├── src/
 │   └── cad-engine.ts                            # Full readable TypeScript source of the CAD/sculpt engine
 ├── scripts/
+│   ├── install.mjs                              # Cross-platform unified 1-package installer & zip builder
 │   ├── cad-engine.mjs                           # Pre-bundled zero-dependency Node.js CLI engine
 │   ├── manifold.wasm                            # Bundled Manifold-3D WebAssembly kernel
 │   └── local-3d-gpu.py                          # Offline Hunyuan3D-2mini GPU runner (MPS / CUDA / CPU)
 ├── test/
-│   └── cad-engine.test.mjs                      # 12 zero-dependency Node.js end-to-end tests
+│   └── cad-engine.test.mjs                      # 13 zero-dependency Node.js end-to-end tests
 ├── dist/
-│   ├── image-to-3d.zip                          # Portable skill archive (~373 KB)
-│   └── image-to-3d.skill                        # Portable Claude / Agent skill package (~373 KB)
+│   ├── image-to-3d.zip                          # Full unified 1-package archive (~1.15 MB)
+│   └── image-to-3d.skill                        # Full unified Claude / Agent skill package (~1.15 MB)
 ├── CHANGELOG.md
 ├── LICENSE                                      # MIT License
 └── package.json

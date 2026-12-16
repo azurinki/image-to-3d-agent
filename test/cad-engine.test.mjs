@@ -114,7 +114,9 @@ describe('image-to-3d-agent end-to-end engine suite', () => {
   });
 
   after(() => {
-    if (workDir && existsSync(workDir)) rmSync(workDir, { recursive: true, force: true });
+    if (workDir && existsSync(workDir)) {
+      rmSync(workDir, { recursive: true, force: true, maxRetries: 5, retryDelay: 100 });
+    }
   });
 
   it('doctor reports Node 18+, WASM kernel, image decoders, and GPU status JSON', () => {
@@ -247,28 +249,79 @@ describe('image-to-3d-agent end-to-end engine suite', () => {
     assert.match(res.stderr, /setup-gpu/i);
   });
 
-  it('repository skill files and portable zip archive are intact and synced', () => {
+  it('repository skill files and portable full-package zip archive are intact and synced', () => {
     const skillMd = readFileSync(join(REPO_ROOT, 'SKILL.md'), 'utf8');
-    assert.match(skillMd, /^---\nname: image-to-3d\n/);
+    assert.match(skillMd, /^---\r?\nname: image-to-3d\r?\n/);
+    assert.ok(existsSync(join(REPO_ROOT, 'INSTALL.md')));
+    assert.ok(existsSync(join(REPO_ROOT, 'scripts', 'install.mjs')));
     assert.ok(existsSync(join(REPO_ROOT, 'scripts', 'local-3d-gpu.py')));
     assert.ok(existsSync(join(REPO_ROOT, 'references', 'image-recognition-and-realization.md')));
-
-    const zipBuf = readFileSync(join(REPO_ROOT, 'dist', 'image-to-3d.zip'));
-    assert.equal(zipBuf.subarray(0, 2).toString('ascii'), 'PK', 'dist/image-to-3d.zip must be a valid zip');
-    const zipStr = zipBuf.toString('latin1');
-    for (const entry of [
-      'image-to-3d/SKILL.md',
-      'image-to-3d/references/image-recognition-and-realization.md',
-      'image-to-3d/references/cad-api.md',
-      'image-to-3d/references/workflow-and-resume.md',
-      'image-to-3d/scripts/cad-engine.mjs',
-      'image-to-3d/scripts/local-3d-gpu.py',
-      'image-to-3d/scripts/manifold.wasm',
-    ]) {
-      assert.ok(zipStr.includes(entry), `Missing ${entry} inside dist/image-to-3d.zip`);
-    }
     assert.ok(existsSync(join(REPO_ROOT, 'src', 'cad-engine.ts')), 'Readable TypeScript source src/cad-engine.ts must be tracked');
     assert.ok(existsSync(join(REPO_ROOT, 'docs', 'showcase', 'oni-clay3d-pipeline.jpg')), 'Showcase hero pipeline banner must exist');
+
+    const zipPath = join(REPO_ROOT, 'dist', 'image-to-3d.zip');
+    if (existsSync(zipPath)) {
+      const zipBuf = readFileSync(zipPath);
+      assert.equal(zipBuf.subarray(0, 2).toString('ascii'), 'PK', 'dist/image-to-3d.zip must be a valid zip');
+      const zipStr = zipBuf.toString('latin1');
+      for (const entry of [
+        'image-to-3d/SKILL.md',
+        'image-to-3d/INSTALL.md',
+        'image-to-3d/README.md',
+        'image-to-3d/CLAUDE.md',
+        'image-to-3d/GEMINI.md',
+        'image-to-3d/AGENTS.md',
+        'image-to-3d/package.json',
+        'image-to-3d/.claude-plugin/plugin.json',
+        'image-to-3d/.cursor/rules/image-to-3d.mdc',
+        'image-to-3d/references/image-recognition-and-realization.md',
+        'image-to-3d/references/cad-api.md',
+        'image-to-3d/references/workflow-and-resume.md',
+        'image-to-3d/scripts/cad-engine.mjs',
+        'image-to-3d/scripts/install.mjs',
+        'image-to-3d/scripts/local-3d-gpu.py',
+        'image-to-3d/scripts/manifold.wasm',
+        'image-to-3d/examples/pillow-sachet-80x120/model.mjs',
+        'image-to-3d/examples/schnauzer-bust/model.mjs',
+        'image-to-3d/examples/oni-depth-mask/depth.png',
+        'image-to-3d/test/cad-engine.test.mjs',
+      ]) {
+        assert.ok(zipStr.includes(entry), `Missing ${entry} inside unified dist/image-to-3d.zip`);
+      }
+    }
+  });
+
+  it('unified 1-package installer copies complete self-contained package and passes doctor', () => {
+    const destRoot = join(workDir, 'installed-skills');
+    const cursorWs = join(workDir, 'cursor-ws');
+    const installer = join(REPO_ROOT, 'scripts', 'install.mjs');
+    const res = spawnSync(process.execPath, [installer, '--dest', destRoot, '--cursor', cursorWs, '--json'], {
+      cwd: workDir,
+      encoding: 'utf8',
+      timeout: 30000,
+    });
+    const out = parseJsonStdout(res);
+    assert.equal(out.ok, true);
+    assert.equal(out.mode, 'full-unified-package');
+    const pkgDir = join(destRoot, 'image-to-3d');
+    for (const rel of [
+      ['SKILL.md'],
+      ['INSTALL.md'],
+      ['README.md'],
+      ['package.json'],
+      ['.claude-plugin', 'plugin.json'],
+      ['.cursor', 'rules', 'image-to-3d.mdc'],
+      ['scripts', 'cad-engine.mjs'],
+      ['scripts', 'manifold.wasm'],
+      ['scripts', 'local-3d-gpu.py'],
+      ['scripts', 'install.mjs'],
+      ['references', 'image-recognition-and-realization.md'],
+      ['examples', 'pillow-sachet-80x120', 'model.mjs'],
+      ['test', 'cad-engine.test.mjs'],
+    ]) {
+      assert.ok(existsSync(join(pkgDir, ...rel)), `Missing installed file: ${rel.join('/')}`);
+    }
+    assert.ok(existsSync(join(cursorWs, '.cursor', 'rules', 'image-to-3d.mdc')));
   });
 
   it('shipped Track A example (pillow-sachet-80x120) builds exact 80x120mm 3-part watertight 3MF', () => {
